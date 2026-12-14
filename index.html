@@ -441,7 +441,7 @@ if(!calm){
     document.querySelectorAll('.magnet').forEach(b=>{
       b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();
         const x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;
-        b.style.transform=`translate(${x*8}px,${y*6}px)`});
+        b.style.transform=`translate(${x*24}px,${y*16}px)`});
       b.addEventListener('mouseleave',()=>b.style.transform='')})}
 }
 </script>

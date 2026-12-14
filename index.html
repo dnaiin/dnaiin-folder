@@ -1,21 +1,382 @@
-<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>은결</title>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>은결 — 성수동 은 공방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#FAF8F4;color:#1F1D1B;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}
-.hero img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 60%;border-radius:20px;display:block}
-h1{font-size:44px;text-align:center;margin:24px 0 4px;color:#1F1D1B}
-.sub{text-align:center;opacity:.75;margin:0 0 36px}
-h2{font-size:24px;border-bottom:2px solid #B8955A;padding-bottom:6px}
-ul{list-style:none;padding:0} li{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:16px 20px;margin:10px 0}
-li p{margin:2px 0 0;font-size:15px;opacity:.7} li span{font-weight:700;color:#B8955A;white-space:nowrap;margin-left:16px}
-.hours{background:#fff;border-left:6px solid #B8955A;border-radius:10px;padding:16px 20px;font-size:18px}
-footer{text-align:center;margin-top:40px;font-size:14px;opacity:.6}
-</style></head><body><div class="wrap">
-<div class="hero"><img src="images/hero.jpg" alt="나무 테이블 위 햇살을 받은 은반지"></div>
-<h1>은결</h1><p class="sub">성수동 1인 은 공방 · 손으로 두드린 은 장신구</p>
-<h2>대표 메뉴</h2><ul><li><div><b>망치결 은반지</b><p>이번 달 남은 수량 7개</p></div><span>68,000원</span></li><li><div><b>물방울 은귀걸이</b></div><span>54,000원</span></li></ul>
-<h2>영업 시간</h2><div class="hours">작업실 방문: 토 13:00~18:00 예약제</div>
-<footer>© 은결</footer>
-</div></body></html>
+:root{
+  --ink:#12171d;
+  --ink-2:#1d252e;
+  --steel:#8a97a6;
+  --silver:#d5dae1;
+  --mist:#eef1f4;
+  --paper:#f8f9fb;
+  --line:#cfd5dc;
+  --accent:#3f6f8c;
+  --text:#1a2027;
+  --sub:#4d5864;
+  --serif:'Gowun Batang','Nanum Myeongjo',serif;
+  --sans:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--text);background:var(--paper);
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));overflow-x:hidden;word-break:keep-all}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;height:60px}
+.logo{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:.08em;text-decoration:none;display:inline-flex;align-items:center;min-height:48px;min-width:48px}
+.menu-btn{width:48px;height:48px;background:none;border:0;display:grid;place-content:center;gap:6px;cursor:pointer}
+.menu-btn span{display:block;width:24px;height:2px;background:#fff}
+.nav{position:absolute;left:0;right:0;top:60px;background:var(--ink-2);display:none;padding:8px 20px 16px}
+.nav.open{display:block}
+.nav a{display:flex;align-items:center;min-height:48px;text-decoration:none;color:#fff;border-bottom:1px solid #2e3a46}
+
+/* shared */
+.sec{padding:48px 20px}
+.sec.alt{background:var(--mist)}
+.label{display:block;color:var(--sub);font-size:16px;margin-bottom:6px}
+.sec h2{font-size:26px;margin-bottom:20px}
+.ph{position:relative;background:linear-gradient(145deg,#e3e7ec,#b9c1cb 55%,#dfe3e8);border-radius:6px;overflow:hidden;display:grid;place-items:center}
+.ph svg{width:46%;height:auto;color:#fff;filter:drop-shadow(0 6px 10px rgba(18,23,29,.25))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.sq{aspect-ratio:1/1}
+.ph.wide{aspect-ratio:4/3}
+.ph.dark{background:linear-gradient(145deg,#2a3541,#12171d 60%,#24303b)}
+.ph.dark svg{color:#d5dae1}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:28px 20px 40px}
+.hero-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.tag{border:1px solid var(--steel);border-radius:999px;padding:6px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.count{color:var(--silver)}
+.slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start}
+.dots{display:flex;gap:0;margin:4px 0 8px -8px}
+.dots button{width:44px;height:44px;background:none;border:0;display:grid;place-items:center;cursor:pointer}
+.dots i{display:block;height:8px;width:8px;border-radius:4px;background:#5a6673;transition:width .2s}
+.dots button.on i{width:28px;background:#fff}
+.hero h1{font-size:30px;margin-bottom:6px}
+.hero .desc{color:var(--silver)}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 14px;flex-wrap:wrap}
+.price{font-family:var(--serif);font-size:32px;font-weight:700}
+.stock{border:1px solid var(--silver);border-radius:4px;padding:6px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.bar{height:8px;background:#34414d;border-radius:4px;overflow:hidden}
+.bar b{display:block;height:100%;width:65%;background:var(--silver)}
+.bar-note{color:var(--silver);margin-top:8px}
+
+/* intro */
+.story p{color:var(--sub);margin-top:18px}
+.story p.lead{color:var(--text);font-family:var(--serif);font-size:19px;line-height:1.7;margin-top:20px}
+
+/* new items */
+.head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px}
+.head-row h2{margin:0}
+.more{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-weight:500}
+.hscroll{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scroll-snap-type:x proximity;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll article{flex:0 0 62%;max-width:260px;scroll-snap-align:start}
+.item h3{font-size:18px;margin-top:12px}
+.item .p{font-weight:700;margin-top:2px}
+.item .s{color:var(--sub)}
+.hint{color:var(--sub);margin-top:14px}
+
+/* all */
+.tools{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+.sort{min-height:48px;border:1px solid var(--steel);background:#fff;border-radius:4px;padding:0 12px;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;min-width:56px;padding:0 18px;border:1px solid var(--steel);background:#fff;border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 14px}
+.grid .item h3{font-size:17px}
+.grid [hidden]{display:none}
+.btn-line{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:28px;border:1px solid var(--ink);background:#fff;border-radius:4px;font-weight:700;cursor:pointer}
+
+/* order */
+.steps{list-style:none;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps .n{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-weight:700;background:#fff}
+.steps b{display:block;font-size:17px;margin-top:6px}
+.steps span{color:var(--sub)}
+.policy{margin-top:28px;border:1.5px dashed var(--steel);border-radius:6px;padding:16px;color:var(--sub)}
+.policy b{color:var(--text)}
+
+/* contact */
+.contact{display:grid;gap:12px}
+.contact a,.contact .card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 18px;border:1px solid var(--line);background:#fff;border-radius:6px;text-decoration:none}
+.contact b{font-weight:700}
+.contact span{color:var(--sub);text-align:right;overflow-wrap:anywhere}
+.hours{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:16px 18px;background:var(--ink);color:#fff;border-radius:6px}
+.hours span{color:var(--silver)}
+footer{background:var(--ink);color:var(--silver);padding:32px 20px}
+footer b{font-family:var(--serif);font-size:20px;color:#fff;letter-spacing:.08em}
+
+/* fixed bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.dock a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:4px;text-decoration:none;font-weight:700;border:1px solid var(--ink)}
+.dock .ask{flex:1}
+.dock .buy{flex:2;background:var(--ink);color:#fff}
+
+.nav-cta,.hero-cta{display:none}
+.story-body{display:block}
+
+@media (min-width:700px){
+  body{font-size:17px}
+  .sec,.hero{padding-left:max(20px,calc((100% - 640px)/2));padding-right:max(20px,calc((100% - 640px)/2))}
+  .slider{margin:0}
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+
+@media (min-width:1000px){
+  body{padding-bottom:0}
+  .dock{display:none}
+  .top{height:72px;padding:0 max(32px,calc((100% - 1120px)/2))}
+  .menu-btn{display:none}
+  .nav{position:static;display:flex;align-items:center;gap:4px;background:none;padding:0}
+  .nav a{border:0;padding:0 14px;min-height:48px}
+  .nav a:hover{color:var(--silver)}
+  .nav-cta{display:flex;gap:10px;margin-left:16px}
+  .nav-cta a{padding:0 20px;border:1px solid var(--silver);border-radius:4px;font-weight:700}
+  .nav-cta .buy{background:#fff;color:var(--ink);border-color:#fff}
+  .nav-cta a:hover{color:inherit;background:var(--silver);color:var(--ink)}
+
+  .sec,.hero{padding-left:max(32px,calc((100% - 1120px)/2));padding-right:max(32px,calc((100% - 1120px)/2))}
+  .sec{padding-top:80px;padding-bottom:80px}
+  .sec h2{font-size:32px}
+
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:56px;padding-bottom:64px}
+  .hero-info{max-width:480px}
+  .hero h1{font-size:42px}
+  .hero .desc{font-size:18px}
+  .price{font-size:38px}
+  .hero-cta{display:flex;gap:12px;margin-top:28px}
+  .hero-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:1px solid var(--silver);border-radius:4px;text-decoration:none;font-weight:700}
+  .hero-cta a:first-child{background:#fff;color:var(--ink);border-color:#fff}
+
+  .story{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:center}
+  .story .label,.story h2{grid-column:2}
+  .story .ph{grid-column:1;grid-row:1/5}
+  .story p{grid-column:2;max-width:34em}
+
+  .hscroll{margin:0;padding:0;overflow:visible}
+  .hscroll article{flex:1;max-width:none}
+  .hint{display:none}
+  .tools{flex-direction:row;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+  .sort{width:200px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:32px 24px}
+  .btn-line{max-width:320px;margin-left:auto;margin-right:auto}
+
+  .steps{grid-template-columns:repeat(4,1fr);gap:24px}
+  .steps li{grid-template-columns:1fr;gap:12px}
+  .policy{max-width:640px}
+  .contact{grid-template-columns:repeat(3,1fr)}
+  footer{padding-left:max(32px,calc((100% - 1120px)/2))}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ring" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="56" rx="34" ry="32" fill="none" stroke="currentColor" stroke-width="9"/>
+    <ellipse cx="50" cy="56" rx="34" ry="32" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2" transform="translate(0 3)"/>
+  </symbol>
+  <symbol id="earring" viewBox="0 0 100 100">
+    <circle cx="50" cy="22" r="7" fill="currentColor"/>
+    <path d="M50 29v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="50" cy="62" r="19" fill="none" stroke="currentColor" stroke-width="7"/>
+  </symbol>
+  <symbol id="necklace" viewBox="0 0 100 100">
+    <path d="M18 24c0 40 64 40 64 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="50" cy="64" r="9" fill="currentColor"/>
+  </symbol>
+  <symbol id="bangle" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="52" rx="38" ry="22" fill="none" stroke="currentColor" stroke-width="10"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <a class="logo" href="#top">은결</a>
+  <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <nav class="nav" id="nav">
+    <a href="#story">은결 이야기</a>
+    <a href="#new">신상품</a>
+    <a href="#all">전체 상품</a>
+    <a href="#order">주문 방법</a>
+    <a href="#contact">문의</a>
+    <span class="nav-cta">
+      <a class="ask" href="#contact">문의하기</a>
+      <a class="buy" href="#order">주문 안내</a>
+    </span>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-label="이번 주 신상품">
+  <div class="hero-media">
+  <div class="hero-head">
+    <span class="tag">이번 주 신상품</span>
+    <span class="count" aria-live="polite"><span id="cur">1</span> / 3</span>
+  </div>
+  <div class="slider" id="slider">
+    <div class="slide"><div class="ph dark sq"><img src="images/hero.jpg" alt="나무 테이블 위 햇살을 받은 결 은반지"></div></div>
+    <div class="slide"><div class="ph dark sq"><svg><use href="#ring"/></svg></div></div>
+    <div class="slide"><div class="ph dark sq"><svg><use href="#ring"/></svg></div></div>
+  </div>
+  <div class="dots" id="dots">
+    <button class="on" aria-label="1번째 사진"><i></i></button>
+    <button aria-label="2번째 사진"><i></i></button>
+    <button aria-label="3번째 사진"><i></i></button>
+  </div>
+  </div>
+  <div class="hero-info">
+  <h1>결 은반지</h1>
+  <p class="desc">망치 자국을 살린 두께 3mm 순은 반지 · 925 은</p>
+  <div class="price-row">
+    <div class="price">68,000원</div>
+    <div class="stock">남은 수량 7개</div>
+  </div>
+  <div class="bar" role="img" aria-label="이번 달 20개 중 13개 판매"><b></b></div>
+  <p class="bar-note">한 달에 20개만 만듭니다. 소진되면 다음 달에 다시 열어요.</p>
+  <div class="hero-cta">
+    <a href="#order">주문 방법 보기</a>
+    <a href="#contact">문의하기</a>
+  </div>
+  </div>
+</section>
+
+<section class="sec story" id="story">
+  <span class="label">01 · 소개</span>
+  <h2>은결 이야기</h2>
+  <div class="ph wide dark"><svg><use href="#bangle"/></svg></div>
+  <p class="lead">성수동 작업실에서 사장님이 은을 직접 두드려 반지와 귀걸이를 만듭니다.</p>
+  <p>불에 달군 은을 망치로 펴고 줄로 다듬는 일을 처음부터 끝까지 혼자 합니다. 그래서 같은 디자인이어도 망치 결이 조금씩 달라요. 그 결이 은결입니다.</p>
+</section>
+
+<section class="sec alt" id="new">
+  <span class="label">02 · 신상품</span>
+  <div class="head-row">
+    <h2>신상품</h2>
+    <a class="more" href="#all">전체 보기 →</a>
+  </div>
+  <div class="hscroll">
+    <article class="item"><div class="ph sq"><svg><use href="#ring"/></svg></div><h3>결 은반지</h3><div class="p">68,000원</div><div class="s">남은 수량 7개</div></article>
+    <article class="item"><div class="ph sq"><svg><use href="#earring"/></svg></div><h3>물방울 귀걸이</h3><div class="p">54,000원</div><div class="s">남은 수량 12개</div></article>
+    <article class="item"><div class="ph sq"><svg><use href="#bangle"/></svg></div><h3>달무리 팔찌</h3><div class="p">92,000원</div><div class="s">남은 수량 5개</div></article>
+  </div>
+  <p class="hint">← 옆으로 넘겨 보세요 →</p>
+</section>
+
+<section class="sec" id="all">
+  <span class="label">03 · 전체 상품</span>
+  <h2>전체 상품</h2>
+  <div class="tools">
+    <select class="sort" id="sort" aria-label="정렬">
+      <option value="new">신상품순</option>
+      <option value="low">낮은 가격순</option>
+      <option value="high">높은 가격순</option>
+    </select>
+    <div class="chips" id="chips">
+      <button class="chip" aria-pressed="true" data-c="all">전체</button>
+      <button class="chip" aria-pressed="false" data-c="반지">반지</button>
+      <button class="chip" aria-pressed="false" data-c="귀걸이">귀걸이</button>
+      <button class="chip" aria-pressed="false" data-c="목걸이">목걸이</button>
+      <button class="chip" aria-pressed="false" data-c="팔찌">팔찌</button>
+    </div>
+  </div>
+  <div class="grid" id="grid">
+    <article class="item" data-c="반지" data-p="68000" data-o="1"><div class="ph sq"><svg><use href="#ring"/></svg></div><h3>결 은반지</h3><div class="p">68,000원</div></article>
+    <article class="item" data-c="귀걸이" data-p="54000" data-o="2"><div class="ph sq"><svg><use href="#earring"/></svg></div><h3>물방울 귀걸이</h3><div class="p">54,000원</div></article>
+    <article class="item" data-c="팔찌" data-p="92000" data-o="3"><div class="ph sq"><svg><use href="#bangle"/></svg></div><h3>달무리 팔찌</h3><div class="p">92,000원</div></article>
+    <article class="item" data-c="반지" data-p="48000" data-o="4"><div class="ph sq"><svg><use href="#ring"/></svg></div><h3>가는결 반지</h3><div class="p">48,000원</div></article>
+    <article class="item" data-c="목걸이" data-p="76000" data-o="5"><div class="ph sq"><svg><use href="#necklace"/></svg></div><h3>한 방울 목걸이</h3><div class="p">76,000원</div></article>
+    <article class="item" data-c="귀걸이" data-p="39000" data-o="6"><div class="ph sq"><svg><use href="#earring"/></svg></div><h3>작은 고리 귀걸이</h3><div class="p">39,000원</div></article>
+    <article class="item" data-c="반지" data-p="58000" data-o="7" hidden data-more><div class="ph sq"><svg><use href="#ring"/></svg></div><h3>두드린 밴드링</h3><div class="p">58,000원</div></article>
+    <article class="item" data-c="목걸이" data-p="82000" data-o="8" hidden data-more><div class="ph sq"><svg><use href="#necklace"/></svg></div><h3>결 체인 목걸이</h3><div class="p">82,000원</div></article>
+  </div>
+  <button class="btn-line" id="moreBtn">상품 더 보기</button>
+</section>
+
+<section class="sec alt" id="order">
+  <span class="label">04 · 주문 방법</span>
+  <h2>주문 방법</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><div><b>상품 고르기</b><span>사이즈와 각인 문구를 정해 주세요.</span></div></li>
+    <li><span class="n">2</span><div><b>문의 채널로 주문 남기기</b><span>상품, 받는 분, 선물 포장 여부를 적어 보내 주세요.</span></div></li>
+    <li><span class="n">3</span><div><b>결제 · 입금 확인</b><span>계좌이체로 결제하고 입금을 확인해 드려요.</span></div></li>
+    <li><span class="n">4</span><div><b>제작 후 발송</b><span>제작 약 2주, 완성 후 택배로 보내 드려요.</span></div></li>
+  </ol>
+  <div class="policy"><b>교환 · 환불</b> 수령 후 7일 이내 문의해 주세요. 각인 제품은 교환이 어려워요.</div>
+</section>
+
+<section class="sec" id="contact">
+  <span class="label">05 · 문의</span>
+  <h2>문의</h2>
+  <div class="hours"><b>작업실 방문</b><span>토요일 13:00~18:00 · 예약제</span></div>
+  <div class="contact">
+    <div class="card"><b>카카오톡 채널</b><span>준비 중</span></div>
+    <div class="card"><b>전화</b><span>준비 중</span></div>
+    <div class="card"><b>인스타그램</b><span>준비 중</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>은결</b>
+  <p style="margin-top:6px">서울 성수동 작업실 · 1인 은 공방</p>
+</footer>
+
+<div class="dock">
+  <a class="ask" href="#contact">문의하기</a>
+  <a class="buy" href="#order">주문 안내</a>
+</div>
+
+<script>
+// 메뉴
+const mb=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+const closeNav=()=>{if(nav.classList.contains('open')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}};
+nav.onclick=e=>{if(e.target.tagName==='A')closeNav()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();mb.focus()}});
+document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!mb.contains(e.target))closeNav()});
+window.addEventListener('scroll',closeNav,{passive:true});
+
+// 슬라이더
+const sl=document.getElementById('slider'),dots=[...document.querySelectorAll('#dots button')],cur=document.getElementById('cur');
+sl.addEventListener('scroll',()=>{
+  const i=Math.round(sl.scrollLeft/sl.children[0].offsetWidth);
+  cur.textContent=i+1;dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+},{passive:true});
+dots.forEach((d,k)=>d.onclick=()=>sl.scrollTo({left:k*sl.children[0].offsetWidth,behavior:'smooth'}));
+
+// 상품 필터 · 정렬 · 더보기
+const grid=document.getElementById('grid'),items=[...grid.children];
+let cat='all',expanded=false;
+function render(){
+  const by=document.getElementById('sort').value;
+  const list=items.filter(x=>cat==='all'||x.dataset.c===cat);
+  list.sort((a,b)=>by==='low'?a.dataset.p-b.dataset.p:by==='high'?b.dataset.p-a.dataset.p:a.dataset.o-b.dataset.o);
+  items.forEach(x=>x.hidden=true);
+  list.forEach((x,i)=>{x.hidden=!expanded&&i>=6;grid.appendChild(x)});
+  document.getElementById('moreBtn').hidden=expanded||list.length<=6;
+}
+document.getElementById('chips').onclick=e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  cat=b.dataset.c;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render();
+};
+document.getElementById('sort').onchange=render;
+document.getElementById('moreBtn').onclick=()=>{expanded=true;render()};
+render();
+</script>
+</body>
+</html>
